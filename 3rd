@@ -1,0 +1,35 @@
+#initializebthe repository and make an initial commit
+git init
+git add .
+git commit -m "Initial commit"
+
+#. Create the develop and feature/login branches.
+git branch develop
+git switch develop
+git switch -c feature/login
+git branch
+
+# Commit a change in the feature branch and merge it into develop and then main
+git switch feature/login
+echo "Login feature added" > login.txt
+git add .
+git commit -m "Add login feature"
+git switch develop
+git merge feature/login
+git switch main
+git merge develop
+
+git log --oneline --all --graph
+
+#Display the branches and the commit graph.
+git branch
+git branch -v
+git log --oneline --all --graph
+
+#to connect to github
+git remote add origin REPOSITORY_URL
+git remote -v
+git push -u origin main
+git push -u origin develop
+git push -u origin feature/login
+git push --all origin
