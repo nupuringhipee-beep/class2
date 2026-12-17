@@ -1,0 +1,55 @@
+#Exp3-workflow to lint and test the application
+ls
+app.py,test_app.py,requirements.txt,mkdir -p .github/workflows,vim .github/workflows/ci.yml,cat .git...
+#install libraries
+pip install -r requirements.txt
+#test
+python app.py,pytest,flake8 app.py test_app.py
+#initalize
+git init,git status,git add .
+git commit -m "Initial Python CI project"
+git branch -M main
+git log --oneline
+git remote add origin https://github.com/nupuringhipee-beep/python-ci.git
+git push -u origin main
+#introduce an error
+vim app.py,change and run ,pytest,push to github 
+git status
+git add app.py
+git commit -m "Introduced an error in addition function"
+git push
+
+
+#Exp7implement and automated"build on push"trigger using github actions
+#create directories-app.py,requirements.txt,Dockerfile,vim .github/workflows/build.yml
+#vim Dockerfile
+
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+EXPOSE 5000
+CMD ["python", "app.py"]
+
+git init
+git config --global user.name "Your Name"
+git config --global user.email "your-email@gmail.com"
+git config --list
+ls -la
+git add .
+git commit -m "Initial Flask Docker application"
+git branch -M main
+create respitory   git remote add origin https://github.com/USERNAME/Flask-Docker.git
+git remote -v
+git push -u origin main
+
+vim app.py modify the code and save
+git status
+git add .
+git commit -m "Updated Flask application"
+git push
+docker build -t flask-app .
+docker run -d -p 5000:5000 --name flask-container flask-app
+docker ps
+http://localhost:5000
